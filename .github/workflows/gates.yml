@@ -1,0 +1,20 @@
+# Calls the shared gates in harryc295/ci. Pinned to a commit SHA.
+name: gates
+
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gates-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gates:
+    uses: harryc295/ci/.github/workflows/gates.yml@20db7dc55979a3b44358019284662636c4d6534e
+    # with:
+    #   strict: true   # turn on once lint, format, types and tests are clean
